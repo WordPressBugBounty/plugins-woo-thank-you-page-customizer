@@ -4,7 +4,7 @@ Donate link: http://www.villatheme.com/donate
 Tags: woocommerce thank you page, wc custom thank you, woocommerce thank you page customizer, woocommerce thank you page coupon, custom thank you page for woocommerce
 Requires at least: 5.2
 Tested up to: 7.1
-WC tested up to: 11.2
+WC tested up to: 11.3.1
 Stable tag: trunk
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -230,6 +230,12 @@ in elements on Thank You page.
 2. Thank you page on frontend
 
 == Changelog ==
+
+2026.12.12 - version 1.2.7
+- Fixed: Encode square brackets in customer note and billing/shipping addresses so guest-controlled order fields cannot execute shortcodes on block themes
+- Fixed: Stop initialising Select2 document-wide in Customizer preview and remove identity escapeMarkup to prevent stored XSS from Contributor post content
+- Updated: Scope admin Select2 search fields to the plugin settings form and rely on Select2 default markup escaping
+- Updated: Compatible WooCommerce 11.3.1
 
 2026.11.21 - version 1.2.6
 - Added: Order status for coupon setting so the thank-you gift is issued only for selected statuses, separate from the page display statuses

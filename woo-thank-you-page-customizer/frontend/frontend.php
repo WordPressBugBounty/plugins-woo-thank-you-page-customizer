@@ -1933,7 +1933,7 @@ class WTYPC_Frontend_Frontend {
                     <div class="<?php echo esc_attr( $this->set( array(
 						'customer_information__billing_address-address',
 					) ) ) ?>">
-						<?php echo wp_kses_post( $order->get_formatted_billing_address( esc_html__( 'N/A', 'woo-thank-you-page-customizer' ) ) ); ?>
+						<?php echo wp_kses_post( wtypc_encode_shortcode_brackets( $order->get_formatted_billing_address( esc_html__( 'N/A', 'woo-thank-you-page-customizer' ) ) ) ); ?>
 
 						<?php if ( $order->get_billing_phone() ) : ?>
                             <div><?php echo esc_html( $order->get_billing_phone() ); ?></div>
@@ -1958,7 +1958,7 @@ class WTYPC_Frontend_Frontend {
                         <div class="<?php echo esc_attr( $this->set( array(
 							'customer_information__shipping_address-address',
 						) ) ) ?>">
-							<?php echo wp_kses_post( $order->get_formatted_shipping_address( esc_html__( 'N/A', 'woo-thank-you-page-customizer' ) ) ); ?>
+							<?php echo wp_kses_post( wtypc_encode_shortcode_brackets( $order->get_formatted_shipping_address( esc_html__( 'N/A', 'woo-thank-you-page-customizer' ) ) ) ); ?>
                         </div>
                     </div>
 					<?php
@@ -2085,7 +2085,7 @@ class WTYPC_Frontend_Frontend {
 							'order_details__purchase_note',
 							'order_details__detail'
 						) ) ) ?>">
-							<?php echo wp_kses_post( wpautop( do_shortcode( $purchase_note ) ) ); ?>
+							<?php echo wp_kses_post( wtypc_encode_shortcode_brackets( wpautop( do_shortcode( $purchase_note ) ) ) ); ?>
                         </div>
 						<?php
 					}
@@ -2138,7 +2138,7 @@ class WTYPC_Frontend_Frontend {
                     <div class="<?php echo esc_attr( $this->set( array(
 						'order_details-value'
 					) ) ) ?>">
-                        <div><?php echo wp_kses_post( wptexturize( $order->get_customer_note() ) ); ?></div>
+                        <div><?php echo wp_kses_post( wtypc_encode_shortcode_brackets( wptexturize( $order->get_customer_note() ) ) ); ?></div>
                     </div>
                 </div>
 				<?php

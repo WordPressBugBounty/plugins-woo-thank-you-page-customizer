@@ -29,63 +29,9 @@
     }
     /*general*/
     wp.customize.bind('preview-ready', function () {
-        /*ajax search*/
-        jQuery(".search-product-parent").select2({
-            closeOnSelect: false,
-            placeholder: "Please fill in your  product title",
-            ajax: {
-                url: woo_thank_you_page_params.url,
-                dataType: 'json',
-                quietMillis: 50,
-                delay: 250,
-                data: function (params) {
-                    return {
-                        nonce: woo_thank_you_page_params.ajax_nonce,
-                        keyword: params.term,
-                        action: 'wtyp_search_product_parent',
-                    };
-                },
-                type: "GET",
-                processResults: function (data) {
-                    return {
-                        results: data ? data : []
-                    };
-                },
-                cache: false
-            },
-            escapeMarkup: function (markup) {
-                return markup;
-            }, // let our custom formatter work
-            minimumInputLength: 2
-        });
-        jQuery(".search-category").select2({
-            closeOnSelect: false,
-            placeholder: "Please fill in your category title",
-            ajax: {
-                url: woo_thank_you_page_params.url,
-                dataType: 'json',
-                quietMillis: 50,
-                delay: 250,
-                data: function (params) {
-                    return {
-                        nonce: woo_thank_you_page_params.ajax_nonce,
-                        keyword: params.term,
-                        action: 'wtyp_search_cate',
-                    };
-                },
-                type: "GET",
-                processResults: function (data) {
-                    return {
-                        results: data ? data : []
-                    };
-                },
-                cache: false
-            },
-            escapeMarkup: function (markup) {
-                return markup;
-            }, // let our custom formatter work
-            minimumInputLength: 2
-        });
+        /* Select2 search controls live on the plugin settings page only — do not
+           initialise document-wide here (Contributor-controlled post content can
+           carry the same classes and data-placeholder would become XSS). */
 
         wp.customize.preview.bind('active', function () {
             jQuery('.woocommerce-thank-you-page-available-shortcodes-item-copy').on('click', function () {

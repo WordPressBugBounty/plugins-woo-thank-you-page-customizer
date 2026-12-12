@@ -281,7 +281,6 @@ class WTYPC_Admin_Design {
 		wp_enqueue_script( 'woocommerce-thank-you-page-customize-preview-js', WTYPC_JS . 'customize-preview' . $src_min . '.js', array(
 			'jquery',
 			'customize-preview',
-			'select2',
 		), WTYPC_VERSION, true );
 		$order              = wc_get_order( $this->order_id );
 		$google_map_address = $this->get_params( 'google_map_address' );

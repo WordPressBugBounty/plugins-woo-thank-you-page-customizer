@@ -1,5 +1,11 @@
 *** Thanko Thank You Page Customizer for WooCommerce Changelog ***
 
+2026.12.12 - version 1.2.7
+- Fixed: Encode square brackets in customer note and billing/shipping addresses so guest-controlled order fields cannot execute shortcodes on block themes
+- Fixed: Stop initialising Select2 document-wide in Customizer preview and remove identity escapeMarkup to prevent stored XSS from Contributor post content
+- Updated: Scope admin Select2 search fields to the plugin settings form and rely on Select2 default markup escaping
+- Updated: Compatible WooCommerce 11.3.1
+
 2026.11.21 - version 1.2.6
 - Added: Order status for coupon setting so the thank-you gift is issued only for selected statuses (default processing and completed), separate from the page display statuses
 - Fixed: Disable unique thank-you coupons when the order is cancelled, refunded, or failed (coupon kept; order display meta cleared)

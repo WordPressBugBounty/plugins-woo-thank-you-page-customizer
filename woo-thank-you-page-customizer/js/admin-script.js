@@ -113,8 +113,9 @@ jQuery(document).ready(function ($) {
         });
 
     }
-    /*ajax search*/
-    $(".search-product-parent").select2({
+    /*ajax search — scoped to this plugin settings form; keep Select2 default escapeMarkup */
+    var $wtypcSettingsForm = $('.wrap form.vi-ui.form');
+    $wtypcSettingsForm.find('.search-product-parent').select2({
         closeOnSelect: false,
         placeholder: "Please fill in your  product title",
         ajax: {
@@ -136,12 +137,9 @@ jQuery(document).ready(function ($) {
             },
             cache: true
         },
-        escapeMarkup: function (markup) {
-            return markup;
-        }, // let our custom formatter work
         minimumInputLength: 2
     });
-    $(".search-product").select2({
+    $wtypcSettingsForm.find('.search-product').select2({
         placeholder: "Please fill in your  product title",
         ajax: {
             url: "admin-ajax.php?action=wtyp_search_product",
@@ -162,12 +160,9 @@ jQuery(document).ready(function ($) {
             },
             cache: true
         },
-        escapeMarkup: function (markup) {
-            return markup;
-        }, // let our custom formatter work
         minimumInputLength: 2
     });
-    $(".search-category").select2({
+    $wtypcSettingsForm.find('.search-category').select2({
         placeholder: "Please fill in your category title",
         ajax: {
             url: "admin-ajax.php?action=wtyp_search_cate",
@@ -188,12 +183,9 @@ jQuery(document).ready(function ($) {
             },
             cache: true
         },
-        escapeMarkup: function (markup) {
-            return markup;
-        }, // let our custom formatter work
         minimumInputLength: 2
     });
-    $(".search-coupon").select2({
+    $wtypcSettingsForm.find('.search-coupon').select2({
         placeholder: "Type coupon code here",
         ajax: {
             url: "admin-ajax.php?action=wtyp_search_coupon",
@@ -214,9 +206,6 @@ jQuery(document).ready(function ($) {
             },
             cache: true
         },
-        escapeMarkup: function (markup) {
-            return markup;
-        }, // let our custom formatter work
         minimumInputLength: 2
     });
     $('#existing_coupon').on("select2:selecting", function (e) {

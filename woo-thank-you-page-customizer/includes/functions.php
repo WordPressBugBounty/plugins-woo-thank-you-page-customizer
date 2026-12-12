@@ -160,3 +160,19 @@ if ( ! function_exists( 'wtypc_base64_encode' ) ) {
 		return base64_encode( $value );
 	}
 }
+
+if ( ! function_exists( 'wtypc_encode_shortcode_brackets' ) ) {
+	/**
+	 * Encode square brackets so guest-controlled content is not re-parsed by do_shortcode().
+	 *
+	 * @param mixed $value Raw value that may contain shortcode-like brackets.
+	 * @return string
+	 */
+	function wtypc_encode_shortcode_brackets( $value ) {
+		$encoded = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $value );
+		$encoded = apply_filters( 'wtypc_encode_shortcode_brackets', $encoded, $value );
+		do_action( 'wtypc_encoded_shortcode_brackets', $encoded, $value );
+
+		return $encoded;
+	}
+}
