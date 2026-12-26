@@ -133,7 +133,8 @@ class WTYPC_Frontend_Frontend {
 		$content    = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
 		if ( is_array( $shortcodes ) && count( $shortcodes ) ) {
 			foreach ( $shortcodes as $key => $value ) {
-				$content = str_replace( "{{$key}}", $value, $content );
+				$safe_value = wp_kses_post( wtypc_encode_shortcode_brackets( $value ) );
+				$content    = str_replace( "{{$key}}", $safe_value, $content );
 			}
 		}
 		wp_send_json( array( 'html' => do_shortcode( $content ) ) );
@@ -1429,7 +1430,12 @@ class WTYPC_Frontend_Frontend {
 		$content = ob_get_clean();
 		if ( is_array( $shortcodes ) && count( $shortcodes ) ) {
 			foreach ( $shortcodes as $shortcodes_key => $shortcodes_value ) {
-				$content = str_replace( '{' . $shortcodes_key . '}', '<span class="wtypc_shortcodes_' . $shortcodes_key . '">' . $shortcodes_value . '</span>', $content );
+				$safe_value = wp_kses_post( wtypc_encode_shortcode_brackets( $shortcodes_value ) );
+				$content    = str_replace(
+					'{' . $shortcodes_key . '}',
+					'<span class="wtypc_shortcodes_' . $shortcodes_key . '">' . $safe_value . '</span>',
+					$content
+				);
 			}
 		}
 

@@ -3,7 +3,7 @@
  * Plugin Name: Thanko Thank You Page Customizer for WooCommerce
  * Plugin URI: https://villatheme.com/extensions/woo-thank-you-page-customizer
  * Description: Craft a stunning thank you page effortlessly with our user-friendly customization tools, offer coupons to customers after purchase.
- * Version: 1.2.7
+ * Version: 1.2.8
  * Author: VillaTheme
  * Author URI: https://villatheme.com
  * License:     GPL v2 or later
@@ -11,9 +11,9 @@
  * Text Domain: woo-thank-you-page-customizer
  * Domain Path: /languages
  * Copyright 2018-2026 VillaTheme.com. All rights reserved.
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * WC requires at least: 7.0
- * WC tested up to: 11.2
+ * WC tested up to: 11.4.1
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  **/
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WTYPC_VERSION', '1.2.7' );
+define( 'WTYPC_VERSION', '1.2.8' );
 if ( ! defined( 'VI_WOO_THANK_YOU_PAGE_VERSION' ) ) {
 	define( 'VI_WOO_THANK_YOU_PAGE_VERSION', WTYPC_VERSION ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
 }

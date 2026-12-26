@@ -100,7 +100,7 @@ if ( $order ) {
 		$thank_you_message_message   = $data->get_params( 'thank_you_message_message' );
 		if ( is_array( $shortcodes ) && count( $shortcodes ) ) {
 			foreach ( $shortcodes as $key => $value ) {
-				$safe_value                  = wp_kses_post( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $value ) );
+				$safe_value                  = wp_kses_post( wtypc_encode_shortcode_brackets( $value ) );
 				$order_confirmation_header   = str_replace( "{{$key}}", $safe_value, $order_confirmation_header );
 				$order_details_header        = str_replace( "{{$key}}", $safe_value, $order_details_header );
 				$customer_information_header = str_replace( "{{$key}}", $safe_value, $customer_information_header );
@@ -702,7 +702,7 @@ if ( $order ) {
 															}
 															if ( is_array( $shortcodes ) && count( $shortcodes ) ) {
 																foreach ( $shortcodes as $key => $value ) {
-																	$safe_value = wp_kses_post( str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $value ) );
+																	$safe_value = wp_kses_post( wtypc_encode_shortcode_brackets( $value ) );
 																	$text       = str_replace( "{{$key}}", $safe_value, $text );
 																}
 															}

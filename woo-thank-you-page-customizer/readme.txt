@@ -3,8 +3,8 @@ Contributors: villatheme, mrt3vn
 Donate link: http://www.villatheme.com/donate
 Tags: woocommerce thank you page, wc custom thank you, woocommerce thank you page customizer, woocommerce thank you page coupon, custom thank you page for woocommerce
 Requires at least: 5.2
-Tested up to: 7.1
-WC tested up to: 11.3.1
+Tested up to: 7.2
+WC tested up to: 11.4.1
 Stable tag: trunk
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -230,6 +230,10 @@ in elements on Thank You page.
 2. Thank you page on frontend
 
 == Changelog ==
+
+2026.12.26 - version 1.2.8
+- Fixed: Encode guest order field brackets as hex HTML entities so nested do_shortcode passes on block checkout cannot restore and execute customer shortcodes
+- Updated: Compatible with WC 11.4.1 and WP 7.2
 
 2026.12.12 - version 1.2.7
 - Fixed: Encode square brackets in customer note and billing/shipping addresses so guest-controlled order fields cannot execute shortcodes on block themes

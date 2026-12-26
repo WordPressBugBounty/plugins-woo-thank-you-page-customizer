@@ -1,5 +1,9 @@
 *** Thanko Thank You Page Customizer for WooCommerce Changelog ***
 
+2026.12.26 - version 1.2.8
+- Fixed: Encode guest order field brackets as hex HTML entities so nested do_shortcode passes on block checkout cannot restore and execute customer shortcodes
+- Updated: Compatible with WC 11.4.1 and WP 7.2
+
 2026.12.12 - version 1.2.7
 - Fixed: Encode square brackets in customer note and billing/shipping addresses so guest-controlled order fields cannot execute shortcodes on block themes
 - Fixed: Stop initialising Select2 document-wide in Customizer preview and remove identity escapeMarkup to prevent stored XSS from Contributor post content
