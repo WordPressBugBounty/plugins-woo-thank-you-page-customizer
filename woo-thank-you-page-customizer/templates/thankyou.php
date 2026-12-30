@@ -807,74 +807,10 @@ if ( $order ) {
 
 														} else {
 															$send_email = false;
-															if ( $order->get_meta( 'woo_thank_you_page_coupon_code' ) ) {
-																$coupon_code = $order->get_meta( 'woo_thank_you_page_coupon_code', true );
-															} else {
-																$email = $shortcodes['billing_email'];
-																switch ( $data->get_params( 'coupon_type' )[0] ) {
-																	case 'existing':
-																		$coupon_code = $data->get_params( 'existing_coupon' )[0];
-																		$coupon      = new WC_Coupon( $coupon_code );
-																		if ( $data->get_params( 'coupon_unique_email_restrictions' )[0] ) {
-																			$er = $coupon->get_email_restrictions();
-																			if ( ! in_array( $email, $er ) ) {
-																				$er[] = $email;
-																				$coupon->set_email_restrictions( $er );
-																				$coupon->save();
-																			}
-																		}
-																		$coupon_code = $coupon->get_code();
-																		break;
-																	case 'unique':
-																		$coupon_prefix    = $data->get_params( 'coupon_unique_prefix' )[0];
-																		$characters_array = array_merge( range( 0, 9 ), range( 'a', 'z' ) );
-																		do {
-																			$coupon_code = $coupon_prefix;
-																			for ( $i = 0; $i < 6; $i ++ ) {
-																				$rand        = wp_rand( 0, count( $characters_array ) - 1 );
-																				$coupon_code .= $characters_array[ $rand ];
-																			}
-																			$coupon_exists = function_exists( 'wc_get_coupon_id_by_code' )
-																				? (int) wc_get_coupon_id_by_code( $coupon_code )
-																				: 0;
-																		} while ( $coupon_exists );
-																		$coupon       = new WC_Coupon( $coupon_code );
-																		$today        = (int) current_time( 'timestamp' );
-																		$date_expires = ( $data->get_params( 'coupon_unique_date_expires' )[0] ) ? ( ( $data->get_params( 'coupon_unique_date_expires' )[0] + 1 ) * 86400 + $today ) : '';
-																		$coupon->set_amount( $data->get_params( 'coupon_unique_amount' )[0] );
-																		$coupon->set_date_expires( $date_expires );
-																		$coupon->set_discount_type( $data->get_params( 'coupon_unique_discount_type' )[0] );
-																		$coupon->set_individual_use( $data->get_params( 'coupon_unique_individual_use' )[0] );
-																		if ( $data->get_params( 'coupon_unique_product_ids' )[0] ) {
-																			$coupon->set_product_ids( $data->get_params( 'coupon_unique_product_ids' )[0] );
-																		}
-																		if ( $data->get_params( 'coupon_unique_excluded_product_ids' )[0] ) {
-																			$coupon->set_excluded_product_ids( $data->get_params( 'coupon_unique_excluded_product_ids' )[0] );
-																		}
-																		$coupon->set_usage_limit( $data->get_params( 'coupon_unique_usage_limit' )[0] );
-																		$coupon->set_usage_limit_per_user( $data->get_params( 'coupon_unique_usage_limit_per_user' )[0] );
-																		$coupon->set_limit_usage_to_x_items( $data->get_params( 'coupon_unique_limit_usage_to_x_items' )[0] );
-																		$coupon->set_free_shipping( $data->get_params( 'coupon_unique_free_shipping' )[0] );
-																		$coupon->set_product_categories( $data->get_params( 'coupon_unique_product_categories' )[0] );
-																		$coupon->set_excluded_product_categories( $data->get_params( 'coupon_unique_excluded_product_categories' )[0] );
-																		$coupon->set_exclude_sale_items( $data->get_params( 'coupon_unique_exclude_sale_items' )[0] );
-																		$coupon->set_minimum_amount( $data->get_params( 'coupon_unique_minimum_amount' )[0] );
-																		$coupon->set_maximum_amount( $data->get_params( 'coupon_unique_maximum_amount' )[0] );
-																		if ( $data->get_params( 'coupon_unique_email_restrictions' )[0] ) {
-																			$coupon->set_email_restrictions( array( $email ) );
-																		}
-																		$coupon->save();
-																		update_post_meta( $coupon->get_id(), 'wtypc_unique_coupon', $order->get_id() );
-																		$coupon_code = $coupon->get_code();
-																		break;
-																	default:
-																		break;
-																}
-
-																$order->update_meta_data( 'woo_thank_you_page_coupon_code', $coupon_code );
-																if ( $data->get_params( 'coupon_email_send' ) ) {
-																	$send_email = true;
-																}
+															$wtypc_coupon = WTYPC_Functions::get_or_issue_coupon( $order, $data );
+															$coupon_code  = isset( $wtypc_coupon['code'] ) ? $wtypc_coupon['code'] : '';
+															if ( ! empty( $wtypc_coupon['issued'] ) && $data->get_params( 'coupon_email_send' ) ) {
+																$send_email = true;
 															}
 
 														}

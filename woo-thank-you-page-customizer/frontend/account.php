@@ -51,23 +51,40 @@ class WTYPC_Frontend_Account {
 		}
 
 		$disabled    = false;
+		$coupon_ids  = array();
 		$coupon_code = $order->get_meta( 'woo_thank_you_page_coupon_code', true );
 		if ( $coupon_code ) {
 			$coupon = new WC_Coupon( $coupon_code );
 			if ( $coupon->get_id() ) {
-				$linked_order_id = absint( $coupon->get_meta( 'wtypc_unique_coupon' ) );
-				if ( $linked_order_id && $linked_order_id === absint( $order->get_id() ) ) {
-					$usage_count = absint( $coupon->get_usage_count() );
-					if ( 0 === $usage_count ) {
-						// WC treats usage_limit 0 as unlimited; expire unused coupons instead.
-						$coupon->set_date_expires( time() - DAY_IN_SECONDS );
-					} else {
-						$coupon->set_usage_limit( $usage_count );
-					}
-					$coupon = apply_filters( 'wtypc_revoke_terminal_coupon', $coupon, $order, $new_status );
-					$coupon->save();
-					$disabled = true;
-				}
+				$coupon_ids[] = $coupon->get_id();
+			}
+		}
+
+		$linked_ids = get_posts(
+			array(
+				'post_type'        => 'shop_coupon',
+				'post_status'      => 'any',
+				'fields'           => 'ids',
+				'posts_per_page'   => -1,
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+				'meta_key'         => 'wtypc_unique_coupon', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'       => $order->get_id(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+		$coupon_ids = array_unique( array_map( 'absint', array_merge( $coupon_ids, (array) $linked_ids ) ) );
+
+		foreach ( $coupon_ids as $coupon_id ) {
+			$coupon = new WC_Coupon( $coupon_id );
+			if ( ! $coupon->get_id() ) {
+				continue;
+			}
+			$linked_order_id = absint( $coupon->get_meta( 'wtypc_unique_coupon' ) );
+			if ( $linked_order_id && $linked_order_id === absint( $order->get_id() ) ) {
+				$coupon = WTYPC_Functions::disable_unique_coupon( $coupon );
+				$coupon = apply_filters( 'wtypc_revoke_terminal_coupon', $coupon, $order, $new_status );
+				$coupon->save();
+				$disabled = true;
 			}
 		}
 

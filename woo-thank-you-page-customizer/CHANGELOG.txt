@@ -1,5 +1,10 @@
 *** Thanko Thank You Page Customizer for WooCommerce Changelog ***
 
+2026.12.30 - version 1.2.9
+- Fixed: Issue only one thank-you coupon per order when the order-received page is loaded concurrently (thanks to Restu Zuhur for reporting)
+- Fixed: Always create a new unique coupon so a numeric code cannot overwrite another coupon
+- Fixed: Disable every unique thank-you coupon linked to an order that is cancelled, refunded, or failed
+
 2026.12.26 - version 1.2.8
 - Fixed: Encode guest order field brackets as hex HTML entities so nested do_shortcode passes on block checkout cannot restore and execute customer shortcodes
 - Updated: Compatible with WC 11.4.1 and WP 7.2
